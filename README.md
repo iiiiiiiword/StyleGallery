@@ -68,3 +68,6 @@ We sincerely thank these excellent open-source projects:
 * [AttentionDistillation](https://github.com/xugao97/AttentionDistillation) CVPR 2025
 * [StyleID](https://github.com/jiwoogit/StyleID) CVPR 2024 Highlight
 
+Your feedback and contributions are always welcome! If you have any question, feel free to leave an issue or email Boyu He @ heboyu@nudt.edu.cn
+
+
