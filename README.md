@@ -2,7 +2,7 @@
 This is the official PyTorch implementation of the following publication，if you like our project, please give us a star ⭐ on GitHub for latest update.
 
 > **"StyleGallery: Training-free and Semantic-aware Personalized Style Transfer from Arbitrary Image References".** <br>
-> Boyu He, Yunfan Ye, Chang Liu, Weishang Wu, Fang Liu, Zhiping Cai <br>
+> [Boyu He](https://iiiiiiiword.github.io), [Yunfan Ye](https://yunfan1202.github.io/), Chang Liu, Weishang Wu, Fang Liu, Zhiping Cai <br>
 > *CVPR 2026* <br>
 > [Project Page](https://iiiiiiiword.github.io/SG-project-page/) | [Paper](https://arxiv.org/abs/2603.10354v2)
 
