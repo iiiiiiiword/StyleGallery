@@ -301,7 +301,7 @@ class StyleGallery(StableDiffusionPipeline):
         blocked_mask = blocked_mask.view(1, 256, -1)
 
         valid_counts = blocked_mask.view(1, 256, 1024).sum(dim=2)
-        keep_indices = (valid_counts > 10).squeeze()
+        keep_indices = (valid_counts > 100).squeeze()
         new_mask = torch.zeros(256, dtype=torch.int)
         new_mask[keep_indices] = 1
         image = Image.open(image_path).convert('RGB')
