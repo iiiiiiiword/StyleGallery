@@ -436,22 +436,3 @@ def remove_small_regions(mask, device, min_size=20):
     cleaned = torch.from_numpy(cleaned).long().to(device)
     return cleaned
 
-
-def ad_loss(
-    q_list, ks_list, vs_list, self_out_list, scale=1, source_mask=None, target_mask=None
-):
-    loss = 0
-    attn_mask = None
-    for q, ks, vs, self_out in zip(q_list, ks_list, vs_list, self_out_list):
-        if source_mask is not None and target_mask is not None:
-            w = h = int(np.sqrt(q.shape[2]))
-            mask_1 = torch.flatten(F.interpolate(source_mask, size=(h, w)))
-            mask_2 = torch.flatten(F.interpolate(target_mask, size=(h, w)))
-            attn_mask = mask_1.unsqueeze(0) == mask_2.unsqueeze(1)
-            attn_mask = attn_mask.to(q.device)
-
-        target_out = F.scaled_dot_product_attention(
-            q * scale, ks, vs, attn_mask=attn_mask
-        )
-        loss += loss_fn(self_out, target_out.detach())
-    return loss
